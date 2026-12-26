@@ -2,6 +2,7 @@ import './App.css';
 import { ChangeEvent, useState, useEffect } from 'react';
 import { PlayModule } from './PlayModule';
 import { useAppDispatch, useAppSelector, bootFile } from "./Actions";
+import startGamepadKeys from "./GamepadKeys";
 
 function Stats() {
   const [stats, setStats] = useState({ fps: 0 });
@@ -18,6 +19,12 @@ function Stats() {
   return (
     <span className="stats">{stats.fps} f/s</span>
   )
+}
+
+function Gamepad() {
+  const [text, setText] = useState('');
+  useEffect(() => startGamepadKeys(setText), []);
+  return <span className="version">{text}</span>;
 }
 
 function App() {
@@ -39,6 +46,7 @@ function App() {
       <div>
         <input type="file" onChange={handleChange}/>
         <Stats />
+        <Gamepad />
         <span className="version">
           {`Version: ${process.env.REACT_APP_VERSION}`}
         </span>
