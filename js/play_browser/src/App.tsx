@@ -24,7 +24,7 @@ function Stats() {
 function Gamepad() {
   const [text, setText] = useState('');
   useEffect(() => startGamepadKeys(setText), []);
-  return <span className="version">{text}</span>;
+  return <div>{text}</div>;
 }
 
 function App() {
